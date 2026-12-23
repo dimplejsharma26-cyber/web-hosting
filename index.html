@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hosting Demo</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 60px;
+        }
+        .hosting-card {
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .status-badge {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card hosting-card p-4 text-center">
+            <div class="card-body">
+                <span class="badge bg-success status-badge mb-3">Server Status: Online</span>
+                <h2 class="card-title mb-3">Web Hosting Demonstration</h2>
+                <p class="card-text text-muted">
+                    This webpage is built using HTML, CSS, Bootstrap, and jQuery, and is ready to be hosted.
+                </p>
+                
+                <button id="checkBtn" class="btn btn-primary mt-2">Verify Hosting Details</button>
+                
+                <!-- Hidden alert box controlled by jQuery -->
+                <div id="infoBox" class="alert alert-info mt-4" style="display: none;">
+                    <strong>Host URL:</strong> <span id="hostUrl"></span><br>
+                    <strong>Protocol:</strong> <span id="protocolType"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://jquery.com"></script>
+    
+    <!-- jQuery Script to detect hosting environment -->
+    <script>
+        $(document).ready(function() {
+            $("#checkBtn").click(function() {
+                // Fetch current host and protocol from the browser
+                let currentHost = window.location.host || "Local File System (Not Hosted Yet)";
+                let currentProtocol = window.location.protocol;
+
+                $("#hostUrl").text(currentHost);
+                $("#protocolType").text(currentProtocol);
+                
+                // Show the box smoothly
+                $("#infoBox").slideDown();
+            });
+        });
+    </script>
+
+</body>
+</html>
