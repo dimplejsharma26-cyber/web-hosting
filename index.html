@@ -4,55 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Hosting Demo</title>
-    
-    <link rel="stylesheet" href="https://cloudflare.css">
-
-    
     <style>
         body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             background-color: #f8f9fa;
             padding-top: 60px;
+            margin: 0;
         }
-        .hosting-card {
+        .container {
             max-width: 500px;
             margin: auto;
+            padding: 0 15px;
+        }
+        .card {
+            background: #ffffff;
+            padding: 32px;
+            text-align: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.125);
+        }
+        .badge {
+            display: inline-block;
+            background-color: #198754;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            margin: 0 0 12px 0;
+            color: #212529;
+            font-size: 1.75rem;
+        }
+        p {
+            color: #6c757d;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0b5ed7;
+        }
+        .alert {
+            background-color: #cff4fc;
+            color: #055160;
+            border: 1px solid #b6effb;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 24px;
+            display: none;
+            line-height: 1.6;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="card hosting-card p-4 text-center">
-            <div class="card-body">
-                <span class="badge bg-success mb-3">Server Status: Online</span>
-                <h2 class="card-title mb-3">Web Hosting Demonstration</h2>
-                <p class="card-text text-muted">
-                    This webpage is built using HTML, CSS, Bootstrap, and jQuery, and is hosted live.
-                </p>
-                
-                <button id="checkBtn" class="btn btn-primary mt-2">Verify Hosting Details</button>
-                
-                <div id="infoBox" class="alert alert-info mt-4" style="display: none;">
-                    <strong>Host URL:</strong> <span id="hostUrl"></span><br>
-                    <strong>Protocol:</strong> <span id="protocolType"></span>
-                </div>
+        <div class="card">
+            <span class="badge">Server Status: Online</span>
+            <h2>Web Hosting Demonstration</h2>
+            <p>This webpage is built using HTML, CSS, and client-side scripting, and is hosted live.</p>
+            
+            <button id="checkBtn" class="btn">Verify Hosting Details</button>
+            
+            <div id="infoBox" class="alert">
+                <strong>Host URL:</strong> <span id="hostUrl"></span><br>
+                <strong>Protocol:</strong> <span id="protocolType"></span>
             </div>
         </div>
     </div>
 
-
-   <script src="https://cloudflare.js"></script>
-
-    
     <script>
-        $(document).ready(function() {
-            $("#checkBtn").click(function() {
-                $("#hostUrl").text(window.location.host || "Local File");
-                $("#protocolType").text(window.location.protocol);
-                $("#infoBox").slideDown();
-            });
+        document.getElementById("checkBtn").addEventListener("click", function() {
+            document.getElementById("hostUrl").textContent = window.location.host || "Local File";
+            document.getElementById("protocolType").textContent = window.location.protocol;
+            document.getElementById("infoBox").style.display = "block";
         });
     </script>
 
